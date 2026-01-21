@@ -1,0 +1,61 @@
+@import "tailwindcss";
+
+@theme {
+  /* WARM ROSE PALETTE */
+  --color-brand-bg: #fff1f2;
+  /* Very Light Rose (Background) */
+  --color-brand-surface: #ffffff;
+  /* Pure White (Cards) */
+
+  --color-brand-primary: #be123c;
+  /* Deep Rose Red (Buttons/Highlights) */
+  --color-brand-accent: #fecdd3;
+  /* Soft Pink (Secondary) */
+
+  --color-brand-text-main: #4c0519;
+  /* Very Dark Maroon (Headings) */
+  --color-brand-text-body: #881337;
+  /* Softer Rose/Grey (Body text) */
+  --color-brand-border: #fecdd3;
+  /* Light Pink Border */
+
+  /* Soft Warm Shadow instead of Glow */
+  --shadow-soft: 0 10px 40px -10px rgba(190, 18, 60, 0.15);
+
+  /* Gentle Pulse */
+  --animate-pulse-warm: pulse-warm 3s infinite;
+
+  @keyframes pulse-warm {
+
+    0%,
+    100% {
+      box-shadow: 0 0 0px rgba(190, 18, 60, 0);
+    }
+
+    50% {
+      box-shadow: 0 0 20px rgba(190, 18, 60, 0.15);
+    }
+  }
+}
+
+@layer utilities {
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+}
+
+body {
+  background-color: var(--color-brand-bg);
+  color: var(--color-brand-text-main);
+  /* A subtle, warm gradient mesh */
+  background-image: radial-gradient(at 0% 0%, #fff1f2 0px, transparent 50%),
+    radial-gradient(at 100% 100%, #ffe4e6 0px, transparent 50%);
+  min-height: 100vh;
+  font-family: 'Inter', system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
